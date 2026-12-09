@@ -8,6 +8,8 @@ tags: [quant, internship, career, essay]
 excerpt: "最近结束了两段量化实习，回学校了。为了记录下自己的想法，同时也锻炼写作和表达能力，决定写篇随笔。"
 ---
 
+![示意图]({{ '/assets/photos/zhiren_philo.jpeg' | relative_url }})
+
 最近结束了两段量化实习，回学校了。为了记录下自己的想法，同时也锻炼写作和表达能力，决定写篇随笔。
 
 ## 一、
