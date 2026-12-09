@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "示例：代码、图片与 LaTeX"
-date: 2026-01-23 12:30:00 +0800
+date: 2001-01-01 12:30:00 +0800
 author_profile: true
 categories: blog
 tags: [example, latex, code, image]
