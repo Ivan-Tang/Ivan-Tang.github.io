@@ -11,28 +11,31 @@
 # 切到 embed 模式时，把下面的 src 换成你的外链播放器地址即可，例如：
 #   src: "https://music.163.com/outchain/player?type=2&id=186016&auto=0&height=66"
 
-mode        : audio
-title       : "背景音乐"      # 面板顶部的标题
+mode        : embed
+title       : "安荣 · 死水微澜乐队"   # 面板顶部的标题
 volume      : 0.6             # audio 模式：初始音量 0 ~ 1
 loop        : true            # audio 模式：播完最后一首回到第一首
 shuffle     : false           # audio 模式：随机播放
 
 # ---- embed 模式专用 ----
-src         : ""
+# 死水微澜乐队《安荣》，专辑《安荣》版本 id=3333987817。
+# 同一首歌也收录在专辑《涟漪》里，id=3411966375，两个条目指向同一个音频文件。
+src         : "https://music.163.com/outchain/player?type=2&id=3333987817&auto=0&height=66"
 
 # ---- audio 模式 ----
 # 每首一条；src 可以是任意可访问的音频外链，也可以是站内路径（如 /assets/audio/x.mp3）。
 # 只放你有权传播的音频（自己创作 / CC 授权 / 免版税音乐库）。
-# 下面三首是维基共享资源的演示音频，换成你自己的即可。
-tracks:
-  - title : "Oiseau de feu"
-    artist: "Stravinsky（维基共享资源）"
-    src   : "https://upload.wikimedia.org/wikipedia/commons/d/d6/Oiseau_de_feu-stravinski.ogg"
-
-  - title : "Symphony No. 29, I. Allegro"
-    artist: "Mozart（维基共享资源）"
-    src   : "https://upload.wikimedia.org/wikipedia/commons/a/a9/Symphonie_no_29_en_la_majeur%2C_KV_201-186-WA_Mozart.ogg"
-
-  - title : "Fata la parte"
-    artist: "Juan del Encina（维基共享资源）"
-    src   : "https://upload.wikimedia.org/wikipedia/commons/e/e4/Juan_del_Encina_--_Fata_la_parte.ogg"
+# 想切回直连音频时，把上面的 mode 改成 audio 即可。
+# tracks:
+#   - title : "Oiseau de feu"
+#     artist: "Stravinsky（维基共享资源）"
+#     src   : "https://upload.wikimedia.org/wikipedia/commons/d/d6/Oiseau_de_feu-stravinski.ogg"
+#
+#   - title : "Symphony No. 29, I. Allegro"
+#     artist: "Mozart（维基共享资源）"
+#     src   : "https://upload.wikimedia.org/wikipedia/commons/a/a9/Symphonie_no_29_en_la_majeur%2C_KV_201-186-WA_Mozart.ogg"
+#
+#   - title : "Fata la parte"
+#     artist: "Juan del Encina（维基共享资源）"
+#     src   : "https://upload.wikimedia.org/wikipedia/commons/e/e4/Juan_del_Encina_--_Fata_la_parte.ogg"
+tracks: []
