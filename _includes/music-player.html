@@ -1,0 +1,97 @@
+{% comment %}
+  全站悬浮音乐播放器。
+  数据来自 _data/music.yml。
+  mode: embed —— 面板里放第三方 iframe 外链，打开面板时才真正加载。
+  mode: audio —— 直连音频外链的播放列表，带完整控制与跨页面续播。
+  配置缺失或为空时整块不渲染。
+{% endcomment %}
+{% assign music = site.data.music %}
+{% assign mode = music.mode | default: "embed" %}
+{% if music and mode == "embed" and music.src and music.src != "" %}
+  {% assign enabled = true %}
+{% elsif music and mode == "audio" and music.tracks.size > 0 %}
+  {% assign enabled = true %}
+{% else %}
+  {% assign enabled = false %}
+{% endif %}
+
+{% if enabled %}
+<div class="music-player" id="music-player" data-mode="{{ mode }}"
+     data-volume="{{ music.volume | default: 0.6 }}"
+     data-loop="{{ music.loop | default: true }}"
+     data-shuffle="{{ music.shuffle | default: false }}">
+
+  <div class="music-player__panel" id="music-player-panel" aria-hidden="true">
+    <p class="music-player__label">{{ music.title | default: "Now Playing" }}</p>
+
+    {% if mode == "embed" %}
+      <div class="music-player__embed">
+        <iframe id="music-player-frame" data-src="{{ music.src }}" title="音乐播放器"
+                frameborder="no" scrolling="no" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <p class="music-player__note">外链播放器由第三方提供，VIP / 版权受限歌曲可能无法播放。</p>
+
+    {% else %}
+      <audio id="music-player-audio" preload="metadata"></audio>
+
+      <script type="application/json" id="music-player-tracks">
+        [{% for track in music.tracks %}
+          {
+            "title": {{ track.title | default: "Untitled" | jsonify }},
+            "artist": {{ track.artist | default: "" | jsonify }},
+            "src": {{ track.src | relative_url | jsonify }}
+          }{% unless forloop.last %},{% endunless %}
+        {% endfor %}]
+      </script>
+
+      <p class="music-player__track">
+        <span class="music-player__title"></span>
+        <span class="music-player__artist"></span>
+      </p>
+
+      <div class="music-player__bar" id="music-player-bar" role="slider" tabindex="0"
+           aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="music-player__bar-fill" id="music-player-fill"></span>
+      </div>
+
+      <div class="music-player__time">
+        <span class="music-player__elapsed">0:00</span>
+        <span class="music-player__duration">0:00</span>
+      </div>
+
+      <div class="music-player__volume">
+        <i class="fa-solid fa-volume-low" aria-hidden="true"></i>
+        <input type="range" id="music-player-volume" min="0" max="1" step="0.01"
+               value="{{ music.volume | default: 0.6 }}" aria-label="音量">
+        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+      </div>
+
+      <div class="music-player__controls">
+        <button type="button" class="music-player__btn" data-action="prev" aria-label="上一首" title="上一首">
+          <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="music-player__btn music-player__btn--main" data-action="toggle" aria-label="播放" title="播放">
+          <i class="fa-solid fa-play" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="music-player__btn" data-action="next" aria-label="下一首" title="下一首">
+          <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="music-player__btn" data-action="mute" aria-label="静音" title="静音">
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <p class="music-player__note music-player__hint" id="music-player-hint" hidden>
+        浏览器阻止了自动播放，点一下播放键继续
+      </p>
+    {% endif %}
+  </div>
+
+  <button type="button" class="music-player__toggle" id="music-player-toggle"
+          aria-expanded="false" aria-controls="music-player-panel" aria-label="打开音乐播放器" title="音乐">
+    <span class="music-player__disc"><i class="fa-solid fa-music" aria-hidden="true"></i></span>
+  </button>
+</div>
+{% endif %}
